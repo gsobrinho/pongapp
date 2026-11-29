@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>pongapp</id>
+	<name>Pong App</name>
+	<summary>Pong inplementation</summary>
+	<description>Simple pong implementation</description>
+	<version>1.0.0</version>
+	<licence>AGPL-3.0-or-later</licence>
+	<author mail="gui.sobrinho097@gmail.com" homepage="">Guilherme Souza Sobrinho</author>
+	<namespace>PongApp</namespace>
+	<category>games</category>
+	<bugs>http://test.com</bugs>
+	<dependencies>
+		<nextcloud min-version="31" max-version="37"/>
+	</dependencies>
+	<navigations>
+		<navigation>
+			<id>pongapp</id>
+			<name>Pong App</name>
+			<route>pongapp.page.index</route>
+			<icon>app.svg</icon>
+			<type>link</type>
+		</navigation>
+	</navigations>
+</info>
