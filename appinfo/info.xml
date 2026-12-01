@@ -10,7 +10,7 @@
 	<author mail="gui.sobrinho097@gmail.com" homepage="">Guilherme Souza Sobrinho</author>
 	<namespace>PongApp</namespace>
 	<category>games</category>
-	<bugs>http://test.com</bugs>
+	<bugs>https://github.com/gsobrinho/pongapp</bugs>
 	<dependencies>
 		<nextcloud min-version="31" max-version="37"/>
 	</dependencies>
