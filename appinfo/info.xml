@@ -5,14 +5,14 @@
 	<name>Pong App</name>
 	<summary>Pong inplementation</summary>
 	<description>Simple pong implementation</description>
-	<version>1.0.0</version>
+	<version>0.1.0</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="gui.sobrinho097@gmail.com" homepage="">Guilherme Souza Sobrinho</author>
 	<namespace>PongApp</namespace>
 	<category>games</category>
 	<bugs>https://github.com/gsobrinho/pongapp</bugs>
 	<dependencies>
-		<nextcloud min-version="31" max-version="37"/>
+		<nextcloud min-version="31" max-version="36"/>
 	</dependencies>
 	<navigations>
 		<navigation>
