@@ -59,6 +59,7 @@ window.onload = function() {
 
 function update() {
     if(paused){
+        
         requestAnimationFrame(update);
     }
     else{
@@ -141,10 +142,16 @@ function togglePause()
     if (!paused)
     {
         paused = true;
+        board.style.filter = 'invert()';
+        context.textAlign = "center";
+        context.fillText("Paused", board.width/2, board.height/2);
+
     } else if (paused)
     {
        paused= false;
-    }
+       context.clearRect(0, 0, board.width, board.height);
+       board.style.filter="";
+    } 
 
 }
 
