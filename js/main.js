@@ -10,6 +10,8 @@ let playerWidth = 10;
 let playerHeight = 50;
 let playerVelocityY = 0;
 
+let paused = false;
+
 let player1 = {
     x : 10,
     y : boardHeight/2,
@@ -47,86 +49,116 @@ window.onload = function() {
     board.width = boardWidth;
     context = board.getContext("2d"); //used for drawing on the board
 
-    //draw initial player1
-    context.fillStyle="rgb(181, 27, 176)";
-    context.fillRect(player1.x, player1.y, playerWidth, playerHeight);
-
+    
     requestAnimationFrame(update);
-    document.addEventListener("keyup", movePlayer);
+    document.addEventListener("keydown", controls);
 }
 
+
+
+
 function update() {
-    requestAnimationFrame(update);
-    context.clearRect(0, 0, board.width, board.height);
-
-    // player1
-    context.fillStyle = "rgb(181, 27, 176)";
-    let nextPlayer1Y = player1.y + player1.velocityY;
-    if (!outOfBounds(nextPlayer1Y)) {
-        player1.y = nextPlayer1Y;
+    if(paused){
+        requestAnimationFrame(update);
     }
-    // player1.y += player1.velocityY;
-    context.fillRect(player1.x, player1.y, playerWidth, playerHeight);
+    else{
+        requestAnimationFrame(update);
 
-    // player2
-    let nextPlayer2Y = player2.y + player2.velocityY;
-    if (!outOfBounds(nextPlayer2Y)) {
-        player2.y = nextPlayer2Y;
-    }
-    // player2.y += player2.velocityY;
-    context.fillRect(player2.x, player2.y, playerWidth, playerHeight);
+        context.clearRect(0, 0, board.width, board.height);
 
-    // ball
-    context.fillStyle = "white";
-    ball.x += ball.velocityX;
-    ball.y += ball.velocityY;
-    context.fillRect(ball.x, ball.y, ballWidth, ballHeight);
-
-    if (ball.y <= 0 || (ball.y + ballHeight >= boardHeight)) { 
-        // if ball touches top or bottom of canvas
-        ball.velocityY *= -1; //reverse direction
-    }
-
-
-    if (detectCollision(ball, player1)) {
-        if (ball.x <= player1.x + player1.width) { //left side of ball touches right side of player 1 (left paddle)
-            ball.velocityX *= -1;   // flip x direction
+        // player1
+        context.fillStyle = "rgb(181, 27, 176)";
+        let nextPlayer1Y = player1.y + player1.velocityY;
+        if (!outOfBounds(nextPlayer1Y)) {
+            player1.y = nextPlayer1Y;
         }
-    }
-    else if (detectCollision(ball, player2)) {
-        if (ball.x + ballWidth >= player2.x) { //right side of ball touches left side of player 2 (right paddle)
-            ball.velocityX *= -1;   // flip x direction
+        // player1.y += player1.velocityY;
+        context.fillRect(player1.x, player1.y, playerWidth, playerHeight);
+
+        // player2
+        let nextPlayer2Y = player2.y + player2.velocityY;
+        if (!outOfBounds(nextPlayer2Y)) {
+            player2.y = nextPlayer2Y;
         }
-    }
+        // player2.y += player2.velocityY;
+        context.fillRect(player2.x, player2.y, playerWidth, playerHeight);
 
-    //game over
-    if (ball.x < 0) {
-        player2Score++;
-        resetGame(1);
-    }
-    else if (ball.x + ballWidth > boardWidth) {
-        player1Score++;
-        resetGame(-1);
-    }
+        // ball
+        context.fillStyle = "white";
+        ball.x += ball.velocityX;
+        ball.y += ball.velocityY;
+        context.fillRect(ball.x, ball.y, ballWidth, ballHeight);
 
-    //score
-    context.font = "45px sans-serif";
-    context.fillText(player1Score, boardWidth/5, 45);
-    context.fillText(player2Score, boardWidth*4/5 - 45, 45);
+        if (ball.y <= 0 || (ball.y + ballHeight >= boardHeight)) { 
+            // if ball touches top or bottom of canvas
+            ball.velocityY *= -1; //reverse direction
+        }
 
-    // draw dotted line down the middle
-    for (let i = 10; i < board.height; i += 25) { //i = starting y Position, draw a square every 25 pixels down
-        // (x position = half of boardWidth (middle) - 10), i = y position, width = 5, height = 5
-        context.fillRect(board.width / 2 - 10, i, 5, 5); 
+
+        if (detectCollision(ball, player1)) {
+            if (ball.x <= player1.x + player1.width) { //left side of ball touches right side of player 1 (left paddle)
+                ball.velocityX *= -1;   // flip x direction
+            }
+        }
+        else if (detectCollision(ball, player2)) {
+            if (ball.x + ballWidth >= player2.x) { //right side of ball touches left side of player 2 (right paddle)
+                ball.velocityX *= -1;   // flip x direction
+            }
+        }
+
+        //game over
+        if (ball.x < 0) {
+            player2Score++;
+            resetGame(1);
+        }
+        else if (ball.x + ballWidth > boardWidth) {
+            player1Score++;
+            resetGame(-1);
+        }
+
+        //score
+        context.font = "45px sans-serif";
+        context.fillText(player1Score, boardWidth/5, 45);
+        context.fillText(player2Score, boardWidth*4/5 - 45, 45);
+
+        // draw dotted line down the middle
+        for (let i = 10; i < board.height; i += 25) { //i = starting y Position, draw a square every 25 pixels down
+            // (x position = half of boardWidth (middle) - 10), i = y position, width = 5, height = 5
+            context.fillRect(board.width / 2 - 10, i, 5, 5); 
+        }     
+   
     }
+        
+   
 }
 
 function outOfBounds(yPosition) {
     return (yPosition < 0 || yPosition + playerHeight > boardHeight);
 }
 
-function movePlayer(e) {
+function togglePause()
+{
+    if (!paused)
+    {
+        paused = true;
+    } else if (paused)
+    {
+       paused= false;
+    }
+
+}
+
+function controls(e) {
+    //pause
+    if (e.code == "Space")// p key
+    {
+        togglePause();
+    }
+
+
     //player1
+  
+
     if (e.code == "KeyW") {
         player1.velocityY = -3;
     }

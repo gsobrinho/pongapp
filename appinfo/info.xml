@@ -5,7 +5,7 @@
 	<name>Pong App</name>
 	<summary>Pong inplementation</summary>
 	<description>Simple pong implementation</description>
-	<version>0.1.0</version>
+	<version>0.1.1</version>
 	<licence>AGPL-3.0-or-later</licence>
 	<author mail="gui.sobrinho097@gmail.com" homepage="">Guilherme Souza Sobrinho</author>
 	<namespace>PongApp</namespace>
