@@ -23,7 +23,7 @@ on:
       - tests/**
 
 env:
-  APP_NAME: notebook
+  APP_NAME: pongapp
 
 jobs:
   php:
